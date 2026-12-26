@@ -4,6 +4,10 @@
 
 接单的设计师经常要对着聊天记录和几张导出表找答案。这里把买家的原话、模型的理解和能从流水里算出的金额并排展示，最后的判断留给卖家。所有演示记录均为虚构。
 
+**[在线试看 5 笔模拟订单](https://ciwewde.github.io/before-handoff/)** · [Try the English demo](https://ciwewde.github.io/before-handoff/#en)
+
+先给买家的消息选一个标签，再看看模型当时怎么判、账上究竟有多少钱。网页回放已完成的本地实验，无需登录或下载模型。下方的离线工作台包含全部 48 笔订单。
+
 [下载复核工作台](https://github.com/ciwewde/before-handoff/raw/refs/heads/main/review.html) · [连续截图](./walkthrough.svg) · [输入、原始预测与答案](./records.json) · [评测脚本](./verify.py)
 
 用新版桌面浏览器打开下载的 HTML 即可查看已经跑完的结果，试用无需模型或账号。请只在官方订单页确认收款和交付。本项目不会发货、转账、打开买家链接或向对方发消息。
