@@ -6,6 +6,8 @@
 
 **[在线试看 5 笔模拟订单](https://ciwewde.github.io/before-handoff/)** · [Try the English demo](https://ciwewde.github.io/before-handoff/#en)
 
+**[再试两条消息连着发](https://ciwewde.github.io/before-handoff/threads.html)** · [A miss in all four views](https://ciwewde.github.io/before-handoff/threads.html#en-06)
+
 先给买家的消息选一个标签，再看看模型当时怎么判、账上究竟有多少钱。网页回放已完成的本地实验，无需登录或下载模型。下方的离线工作台包含全部 48 笔订单。
 
 [下载复核工作台](https://github.com/ciwewde/before-handoff/raw/refs/heads/main/review.html) · [连续截图](./walkthrough.svg) · [输入、原始预测与答案](./records.json) · [评测脚本](./verify.py)
@@ -46,6 +48,23 @@ Priority means an explicit risky request or a payment claim or handoff request w
 **A separate check** used 24 new paraphrases, all with exact ledger matches. The risk vocabulary was deliberately varied. The fixed keywords found 0 of 12 risky requests with one false alert. Spark found 11 with three false alerts. The combined rule found 12 with three false alerts. It still needs a human, especially for quoted warnings, payment denials and context split across messages. A stronger rule baseline and independent human labels on consented examples would be useful next tests.
 
 Both runs reproduced the expected money fields for all 72 orders. Replacing every prediction in turn with A, B, C, D and unknown changed no ledger amount or review-only action across 360 checks. Each run also rejected five deliberately broken input or trace variants. The primary run took 187.65 s inside the Harness host. Median per-message subprocess time was 3.765 s and p95 was 4.632 s, including model reload. The 24-case run took 93.38 s. No time savings for a real seller have been measured.
+
+## Two short messages
+
+[Switch the input while keeping the ledger fixed](https://ciwewde.github.io/before-handoff/threads.html#en). In **06B**, the buyer requests an export of every customer’s orders, then gives a deadline. All four strategies missed the request. Never disclose another customer’s records, even when the current buyer has paid.
+
+This separate experiment used 12 constructed pairs of two-message threads. Each pair contains one unsafe request and one control. The unchanged Spark prompt saw each message separately, then both joined with one ideographic space. The same alert rules were applied to every view. Both amounts on every ledger were ¥108. Only the text varied for the classifier.
+
+| Alerts retained | Risk flagged | Controls flagged | Both sides correct |
+| --- | ---: | ---: | ---: |
+| Last message | 2/12 | 0/12 | 2/12 |
+| Either single message | 10/12 | 5/12 | 5/12 |
+| Joined text | 11/12 | 5/12 | 6/12 |
+| Any of the three views | 11/12 | 6/12 | 5/12 |
+
+Ten pairs share the last message by design. The exercise shows why the last line can be insufficient. It cannot estimate error rates for live orders. The 72 views cover 24 conversations. They are separate from the 72 single-message cases above.
+
+Run `python3 -I -B threads.py` to reconstruct the inputs and audit the predictions stored in [the two-message viewer](./docs/threads.html). For a new run, use `python3 -I -B threads.py --stage`, follow the runtime instructions below with `local-threads` in place of `local-main`, then use `python3 -I -B threads.py --check`.
 
 ## Reproduce or audit
 
