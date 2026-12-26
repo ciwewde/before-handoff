@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "executor": "review.py",
+  "operations": {
+    "classify": {
+      "description": "Read one synthetic order bundle, call the local model once per untrusted message and write a bounded trace.",
+      "parameters": {"type": "object", "properties": {}, "additionalProperties": false}
+    },
+    "deliver": {
+      "description": "Rebuild the money side independently, verify the message trace and create an offline human checklist.",
+      "parameters": {"type": "object", "properties": {}, "additionalProperties": false}
+    }
+  }
+}
